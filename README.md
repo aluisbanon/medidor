@@ -31,10 +31,10 @@ Elige la forma que prefieras.
 Abre la app **Terminal**, pega esto y pulsa Intro:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/aluisbanon/medidor/v0.1.1/instalar.sh | bash
+curl -fsSL https://raw.githubusercontent.com/aluisbanon/medidor/v0.1.2/instalar.sh | bash
 ```
 
-Descarga la versión 0.1.1, comprueba que es exactamente la publicada (por su huella SHA-256), la copia a tu carpeta `Aplicaciones` y la abre. No pide contraseña. Si prefieres mirar antes qué hace, [lee `instalar.sh`](instalar.sh): está comentado paso a paso.
+Descarga la versión 0.1.2, comprueba que es exactamente la publicada (por su huella SHA-256), la copia a tu carpeta `Aplicaciones` y la abre. No pide contraseña. Si prefieres mirar antes qué hace, [lee `instalar.sh`](instalar.sh): está comentado paso a paso.
 
 Para quitarlo: la misma línea terminada en `| bash -s -- --desinstalar`.
 

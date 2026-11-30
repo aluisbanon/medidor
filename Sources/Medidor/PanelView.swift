@@ -386,7 +386,9 @@ struct HistoryChart: View {
 
     var body: some View {
         let chart = Chart(points) { p in
-            AreaMark(x: .value("t", p.x), y: .value("v", p.y), stacking: .unstacked)
+            // El relleno empieza en el suelo de la escala (25 °C en la de temperatura), no en 0:
+            // si no, se sale por debajo de la gráfica y tapa lo que hay debajo.
+            AreaMark(x: .value("t", p.x), yStart: .value("base", domain?.lowerBound ?? 0), yEnd: .value("v", p.y))
                 .foregroundStyle(by: .value("serie", p.series))
                 .opacity(0.35)
                 .interpolationMethod(.monotone)
@@ -402,11 +404,14 @@ struct HistoryChart: View {
         .chartXScale(domain: 0...(Monitor.historyLength - 1))
         .frame(height: height)
 
-        if let domain {
-            chart.chartYScale(domain: domain)
-        } else {
-            chart
+        Group {
+            if let domain {
+                chart.chartYScale(domain: domain)
+            } else {
+                chart
+            }
         }
+        .clipped()   // nada de la gráfica puede salirse de su recuadro
     }
 }
 
