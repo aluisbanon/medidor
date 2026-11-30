@@ -1,7 +1,7 @@
 #!/bin/bash
 # Instala Medidor en ~/Applications con una sola línea:
 #
-#   curl -fsSL https://raw.githubusercontent.com/aluisbanon/medidor/v0.1.0/instalar.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/aluisbanon/medidor/v0.1.1/instalar.sh | bash
 #
 # (La dirección apunta a una versión concreta, no a la rama principal: lo que ejecutas es
 #  siempre el instalador de esa versión.)
@@ -20,8 +20,8 @@
 set -euo pipefail
 
 REPO="aluisbanon/medidor"
-VERSION="0.1.0"
-SHA256="4730518ab7f671f7b7a469e59c77f230f363b59a5cb239f2f255f6522c2ffc3f"
+VERSION="0.1.1"
+SHA256="22375b0055f9b802c4fff6449a9ceb663afd2b490649896c9a3d135e940c70c0"
 
 main() {
   [ -n "${HOME:-}" ] && [ -d "$HOME" ] || { echo "❌ No encuentro tu carpeta de usuario (HOME)."; exit 1; }
